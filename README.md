@@ -63,7 +63,7 @@ Gruppens Java-applikation med Spring Boot och Spring Data MongoDB.
 | id | String | 
 | name | String |
 | brand | String |
-| releaseYear | LocalDate |
+| releaseDate | LocalDate |
 | refreshRate | Integer |
 | oled | Boolean |
 
@@ -76,10 +76,10 @@ Gruppens Java-applikation med Spring Boot och Spring Data MongoDB.
     "required": [ "name", "brand" ],
     "properties": {
       "name": {
-        "bsonType": "string",
+        "bsonType": "string"
       },
       "brand": {
-        "bsonType": "string",
+        "bsonType": "string"
       }
     }
   }
