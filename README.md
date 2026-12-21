@@ -77,11 +77,9 @@ Gruppens Java-applikation med Spring Boot och Spring Data MongoDB.
     "properties": {
       "name": {
         "bsonType": "string",
-        "minLength": 1
       },
       "brand": {
         "bsonType": "string",
-        "minLength": 1
       }
     }
   }
