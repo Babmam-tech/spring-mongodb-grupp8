@@ -53,9 +53,40 @@ Gruppens Java-applikation med Spring Boot och Spring Data MongoDB.
 }
 ```
     
-### Lucas N - `computers`
+### Lucas V - `computers`
 
-*Fylls i av Lucas*
+- **Java-klass:** `Computer`
+- **Obligatoriskt fält:** `name` (String) & `brand` (String)
+
+| Fält | Datatyp |
+|---|---|
+| id | String | 
+| name | String |
+| brand | String |
+| releaseYear | LocalDate |
+| refreshRate | Integer |
+| oled | Boolean |
+
+**Valideringsregel:**
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [ "name", "brand" ],
+    "properties": {
+      "name": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "brand": {
+        "bsonType": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
+```
 
 ### Viktoriia - `movies`
 
