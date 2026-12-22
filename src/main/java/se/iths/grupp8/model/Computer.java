@@ -51,14 +51,16 @@ public class Computer {
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder("Computer{");
-        sb.append("id='").append(id).append('\'');
-        sb.append(", name='").append(name).append('\'');
-        sb.append(", brand='").append(brand).append('\'');
-        sb.append(", releaseDate=").append(releaseDate);
-        sb.append(", refreshRate=").append(refreshRate);
-        sb.append(", oled=").append(oled);
-        sb.append('}');
-        return sb.toString();
+        String date = releaseDate != null ? releaseDate.toString() : "Unknown Date";
+        String hz = refreshRate != null ? refreshRate + " Hz" : "Unknown Hz";
+        String screen;
+        if (oled == null) {
+            screen = "Unknown";
+        } else if (oled) {
+            screen = "Yes";
+        } else {
+            screen = "No";
+        }
+        return "Id: %s | %s (%s, %s) %s, OLED: %s".formatted(id, name, brand, date, hz, screen);
     }
 }
