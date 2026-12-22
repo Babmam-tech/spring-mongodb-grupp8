@@ -88,4 +88,28 @@ Gruppens Java-applikation med Spring Boot och Spring Data MongoDB.
 
 ### Viktoriia - `movies`
 
-*Fylls i av Viktoriia*
+- **Java-klass:** `Movie`
+- **Obligatoriskt fält:** `title` (String)
+
+| Fält | Datatyp |
+|---|---|
+| id | String |
+| title | String |
+| year | Integer |
+| watched | Boolean |
+
+**Valideringsregel:**
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [ "title" ],
+    "properties": {
+      "title": {
+        "bsonType": "string"
+      }
+    }
+  }
+}
+```
