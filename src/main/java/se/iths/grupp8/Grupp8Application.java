@@ -6,8 +6,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import se.iths.grupp8.model.Computer;
 import se.iths.grupp8.model.Game;
+import se.iths.grupp8.model.Movie;
 import se.iths.grupp8.repository.ComputerRepository;
 import se.iths.grupp8.repository.GameRepository;
+import se.iths.grupp8.repository.MovieRepository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,13 +19,15 @@ public class Grupp8Application implements CommandLineRunner {
 
     private final GameRepository gameRepository;
     private final ComputerRepository computerRepository;
+    private final MovieRepository movieRepository;
 
     @Value("${app.run.enabled:true}")
     private boolean runEnabled;
 
-    public Grupp8Application(GameRepository gameRepository, ComputerRepository computerRepository) {
+    public Grupp8Application(GameRepository gameRepository, ComputerRepository computerRepository, MovieRepository movieRepository) {
         this.gameRepository = gameRepository;
         this.computerRepository = computerRepository;
+        this.movieRepository = movieRepository;
     }
 
     public static void main(String[] args) {
@@ -46,6 +50,12 @@ public class Grupp8Application implements CommandLineRunner {
         List<Computer> computerList = computerRepository.findAll();
         for (Computer c : computerList) {
             IO.println(c);
+        }
+        Movie movie = new Movie("Home Alone", 1990, true);
+        movieRepository.save(movie);
+        List<Movie> movies = movieRepository.findAll();
+        for (Movie m : movies) {
+            IO.println(m);
         }
     }
 }
